@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n'
 import Restaurant from '../../models/Restaurant'
 import RestaurantCard from '../RestaurantCard'
 
@@ -13,14 +14,16 @@ type Props = {
     restaurants: Restaurant[]
 }
 
-const RestaurantList = ({ restaurants }: Props) => (
+const RestaurantList = ({ restaurants }: Props) => {
+    const { t } = useLanguage()
+    return (
     <Section>
         <div className="container">
             <SectionHeader>
-                <SectionTitle>Descubra restaurantes</SectionTitle>
+                <SectionTitle>{t("Descubra restaurantes")}</SectionTitle>
 
                 <SectionSubtitle>
-                    Conheça novos sabores e escolha seu próximo prato favorito.
+                    {t("Conheça novos sabores e escolha seu próximo prato favorito.")}
                 </SectionSubtitle>
             </SectionHeader>
 
@@ -41,6 +44,7 @@ const RestaurantList = ({ restaurants }: Props) => (
             </List>
         </div>
     </Section>
-)
+    )
+}
 
 export default RestaurantList
