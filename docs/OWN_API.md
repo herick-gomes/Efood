@@ -1,18 +1,33 @@
-# Connecting the Efood API
+# Frontend ↔ Django API integration
 
-This branch connects the React client to https://github.com/herick-gomes/efood-api. It is not intended to replace the published demo until the backend is deployed and the full browser flow is checked.
+The published [Efood frontend](https://efood-kappa-three.vercel.app/) uses the project's own [Django REST API](https://github.com/herick-gomes/efood-api) at `https://efood-api-ten.vercel.app/api/v1`. The frontend is deployed to Vercel and the PostgreSQL database is hosted on Neon.
 
-1. Start the API and run its `seed_demo` command, choosing a local password.
-2. Copy `.env.example` to `.env.local` in this frontend repository.
-3. Install with `npm ci` and run `npm start`.
-4. Browse the fictional catalog, add items from one restaurant and enter a fictional delivery address.
-5. At checkout, create a customer account or sign in as `demo_customer` with your locally chosen password.
-6. Submit the simulated order. No card details are requested or sent. The confirmed total comes from the server.
+## Catalog
 
-JWTs are kept in memory, not localStorage. Reloading requires signing in again. The refresh token rotates before checkout; logout revokes it. Access tokens remain valid until their short expiry. Reusing the same checkout intent retains its idempotency key across retries while the component remains mounted; it does not survive a page reload.
+The backend's `GET /api/v1/legacy/restaurantes/` and `GET /api/v1/legacy/restaurantes/{id}/` endpoints preserve the restaurant and dish response shapes expected by the original React components. The data now includes the six original EBAC restaurants restored into Neon, alongside two fictional API demo restaurants. The SQL restoration and repeatable Django import are documented in the [API repository](https://github.com/herick-gomes/efood-api/blob/feat/restore-ebac-catalog/docs/IMPORT_EBAC.md).
 
-The current cart represents one unit per product and the backend requires a single restaurant per order. Mixed-restaurant carts receive an explicit API error. Prices displayed before submission are estimates. This is a simulation, not a real payment flow.
+The demo catalog does not contain verified user reviews. Restaurants without real rating data do not display fabricated ratings. Missing demo food photos use a local illustration or an explicitly configured illustrative image.
 
-The demo catalog has no real reviews: legacy `avaliacao` is zero. Missing food photos use a neutral local illustration. No copied restaurant reviews or fabricated customer ratings are seeded.
+## Simulated checkout
 
-For deployment, set `REACT_APP_EFOOD_API_URL` to the HTTPS API origin plus `/api/v1`, and add the exact frontend origin to the backend `CORS_ALLOWED_ORIGINS`. Never put secrets into `REACT_APP_*` variables. Validate registration, login, checkout, retry behavior and mobile layout before merging this branch.
+1. Add dishes from one restaurant to the cart and enter fictional delivery details.
+2. Register or sign in. JWT access/refresh tokens are kept **in memory**, not in `localStorage`; refreshing the page requires authentication again.
+3. The frontend rotates the refresh token before checkout and supplies a fresh UUID `Idempotency-Key` for each checkout intent.
+4. The backend validates restaurant ownership of the products, stock availability and delivery information, computes totals on the server, records the order and decrements the available demo stock.
+5. The frontend shows the total and order ID returned by the API.
+
+No real card details are requested or submitted. Orders are portfolio demonstrations only; no real payment or delivery exists. The cart currently holds one unit per product; mixing items from different restaurants results in a validation error because the backend intentionally requires one restaurant per order.
+
+## Local configuration
+
+Set `REACT_APP_EFOOD_API_URL` to the backend origin plus `/api/v1`. Configure the backend to allow the precise frontend origin in `CORS_ALLOWED_ORIGINS`, with credentials/secrets stored **only** in the backend environment. The source `.env.example` illustrates the frontend configuration.
+
+## Testing
+
+```bash
+npm ci
+CI=true npm test -- --watch=false
+npm run build
+```
+
+Verify registration, logout, simulated order confirmation, original menu image loading, retry error messages and responsive mobile layouts. For backend-specific tests, refer to its [README](https://github.com/herick-gomes/efood-api).
