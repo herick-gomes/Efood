@@ -53,8 +53,8 @@ export const GlobalCss = createGlobalStyle`
   }
 
   .container {
-    width: calc(100% - 48px);
-    max-width: 1120px;
+    width: calc(100% - 64px);
+    max-width: 1360px;
 
     margin: 0 auto;
   }

@@ -7,8 +7,9 @@ import { clear, remove } from '../../store/reducers/cart'
 
 import Confirmation from '../Confirmation'
 import Delivery, { DeliveryData } from '../Delivery'
+import AuthStep from '../AuthStep'
 import Payment from '../Payment'
-import { orderPayload, placeOrder } from '../../services/efoodApi'
+import { hasSession, orderPayload, placeOrder } from '../../services/efoodApi'
 
 import {
     CartButton,
@@ -40,7 +41,7 @@ type Props = {
     onClose: () => void
 }
 
-type CheckoutStep = 'cart' | 'delivery' | 'payment' | 'confirmation'
+type CheckoutStep = 'cart' | 'auth' | 'delivery' | 'payment' | 'confirmation'
 
 const Cart = ({ isOpen, onClose }: Props) => {
     const dispatch = useDispatch()
@@ -68,6 +69,8 @@ const Cart = ({ isOpen, onClose }: Props) => {
         setStep('cart')
         setCheckoutError('')
         setIsLoading(false)
+        setDeliveryData(null)
+        intent.current = null
 
         onClose()
     }, [onClose])
@@ -78,7 +81,7 @@ const Cart = ({ isOpen, onClose }: Props) => {
         }
 
         const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key === 'Escape' && !isLoading) {
+            if (event.key === 'Escape' && !isLoading && step === 'cart') {
                 closeCart()
             }
         }
@@ -92,7 +95,12 @@ const Cart = ({ isOpen, onClose }: Props) => {
             document.body.style.overflow = previousOverflow
             window.removeEventListener('keydown', handleKeyDown)
         }
-    }, [isOpen, isLoading, closeCart])
+    }, [isOpen, isLoading, step, closeCart])
+
+    const beginCheckout = () => {
+        setCheckoutError('')
+        setStep(hasSession() ? 'delivery' : 'auth')
+    }
 
     const continueToPayment = (data: DeliveryData) => {
         setDeliveryData(data)
@@ -124,11 +132,16 @@ const Cart = ({ isOpen, onClose }: Props) => {
             setConfirmedTotal(order.total)
             setStep('confirmation')
         } catch (error) {
-            setCheckoutError(
-                error instanceof Error
-                    ? error.message
-                    : 'Não foi possível registrar o pedido. Tente novamente.',
-            )
+            if (!hasSession()) {
+                setCheckoutError('Sua sessão expirou. Entre novamente para continuar.')
+                setStep('auth')
+            } else {
+                setCheckoutError(
+                    error instanceof Error
+                        ? error.message
+                        : 'Não foi possível registrar o pedido. Tente novamente.',
+                )
+            }
         } finally {
             setIsLoading(false)
         }
@@ -148,12 +161,16 @@ const Cart = ({ isOpen, onClose }: Props) => {
     }
 
     const getStepTitle = () => {
+        if (step === 'auth') {
+            return 'Identificação'
+        }
+
         if (step === 'delivery') {
             return 'Entrega'
         }
 
         if (step === 'payment') {
-            return 'Pagamento'
+            return 'Revisão do pedido'
         }
 
         if (step === 'confirmation') {
@@ -168,7 +185,13 @@ const Cart = ({ isOpen, onClose }: Props) => {
     }
 
     return (
-        <CartOverlay onClick={() => !isLoading && closeCart()}>
+        <CartOverlay
+            onClick={(event) => {
+                if (event.target === event.currentTarget && step === 'cart' && !isLoading) {
+                    closeCart()
+                }
+            }}
+        >
             <CartContainer
                 role="dialog"
                 aria-modal="true"
@@ -249,9 +272,9 @@ const Cart = ({ isOpen, onClose }: Props) => {
 
                                 <CartButton
                                     type="button"
-                                    onClick={() => setStep('delivery')}
+                                    onClick={beginCheckout}
                                 >
-                                    Continuar para entrega
+                                    Continuar pedido
                                 </CartButton>
                             </>
                         ) : (
@@ -268,8 +291,20 @@ const Cart = ({ isOpen, onClose }: Props) => {
                     </>
                 )}
 
+                {step === 'auth' && (
+                    <AuthStep
+                        initialError={checkoutError}
+                        onBack={() => setStep('cart')}
+                        onAuthenticated={() => {
+                            setCheckoutError('')
+                            setStep(deliveryData ? 'payment' : 'delivery')
+                        }}
+                    />
+                )}
+
                 {step === 'delivery' && (
                     <Delivery
+                        initialData={deliveryData}
                         onBack={() => setStep('cart')}
                         onContinue={continueToPayment}
                     />
@@ -281,6 +316,10 @@ const Cart = ({ isOpen, onClose }: Props) => {
                         isLoading={isLoading}
                         error={checkoutError}
                         onBack={backToDelivery}
+                        onChangeAccount={() => {
+                            setCheckoutError('')
+                            setStep('auth')
+                        }}
                         onSubmitPayment={finishPayment}
                     />
                 )}

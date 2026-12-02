@@ -1,20 +1,17 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import Payment from './index'
-import { authenticate, hasSession } from '../../services/efoodApi'
+import { logout } from '../../services/efoodApi'
+
 jest.mock('../../services/efoodApi', () => ({
-    authenticate: jest.fn(),
-    hasSession: jest.fn(),
     logout: jest.fn(),
 }))
-const auth = authenticate as jest.Mock
-const session = hasSession as jest.Mock
+
 beforeEach(() => {
     jest.clearAllMocks()
-    session.mockReturnValue(false)
+    ;(logout as jest.Mock).mockResolvedValue(undefined)
 })
 
-test('requires sign-in for simulated checkout and does not collect cards', async () => {
-    auth.mockResolvedValue(undefined)
+test('review is separate from login and does not collect payment cards', () => {
     const submit = jest.fn()
     render(
         <Payment
@@ -22,48 +19,29 @@ test('requires sign-in for simulated checkout and does not collect cards', async
             isLoading={false}
             error=""
             onBack={jest.fn()}
+            onChangeAccount={jest.fn()}
             onSubmitPayment={submit}
         />,
     )
-    expect(screen.queryByLabelText(/card|cvv/i)).toBeNull()
-    fireEvent.change(screen.getByLabelText('Usuário'), {
-        target: { value: 'demo' },
-    })
-    fireEvent.change(screen.getByLabelText('Senha'), {
-        target: { value: 'test-password' },
-    })
-    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }))
-    await screen.findByRole('button', { name: 'Confirmar pedido simulado' })
-    expect(auth).toHaveBeenCalledWith('demo', 'test-password', false)
-    fireEvent.click(
-        screen.getByRole('button', { name: 'Confirmar pedido simulado' }),
-    )
-    await waitFor(() => expect(submit).toHaveBeenCalledTimes(1))
+    expect(screen.queryByLabelText(/card|cvv|senha|usuário/i)).toBeNull()
+    expect(screen.getByText(/25,50/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar pedido simulado' }))
+    expect(submit).toHaveBeenCalledTimes(1)
 })
 
-test('shows login errors and keeps checkout unavailable', async () => {
-    auth.mockRejectedValue(new Error('Invalid credentials'))
+test('can change accounts without closing the checkout', async () => {
+    const changeAccount = jest.fn()
     render(
         <Payment
             total={10}
             isLoading={false}
             error=""
             onBack={jest.fn()}
+            onChangeAccount={changeAccount}
             onSubmitPayment={jest.fn()}
         />,
     )
-    fireEvent.change(screen.getByLabelText('Usuário'), {
-        target: { value: 'demo' },
-    })
-    fireEvent.change(screen.getByLabelText('Senha'), {
-        target: { value: 'wrong' },
-    })
-    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }))
-    await screen.findByRole('alert')
-    expect(screen.getByRole('alert').textContent).toContain(
-        'Invalid credentials',
-    )
-    expect(
-        screen.queryByRole('button', { name: 'Confirmar pedido simulado' }),
-    ).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Trocar conta' }))
+    await waitFor(() => expect(changeAccount).toHaveBeenCalledTimes(1))
+    expect(logout).toHaveBeenCalledTimes(1)
 })
