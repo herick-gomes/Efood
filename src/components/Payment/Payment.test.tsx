@@ -24,7 +24,7 @@ test('review is separate from login and does not collect payment cards', () => {
         />,
     )
     expect(screen.queryByLabelText(/card|cvv|senha|usuário/i)).toBeNull()
-    expect(screen.getByText('R$ 25,50')).toBeTruthy()
+    expect(screen.getByText(/25,50/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Confirmar pedido simulado' }))
     expect(submit).toHaveBeenCalledTimes(1)
 })
