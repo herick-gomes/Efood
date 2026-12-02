@@ -108,3 +108,17 @@ test('catalog provides a local placeholder for demo products without photographs
     expect(data[0].capa).toMatch(/^data:image\/svg/)
     expect(data[0].cardapio[0].foto).toMatch(/^data:image\/svg/)
 })
+
+
+test('login provides useful guidance when an account does not exist yet', async () => {
+    fetchMock.mockResolvedValueOnce({
+        ok: false,
+        json: async () => ({
+            detail: 'No active account found with the given credentials',
+        }),
+    })
+    await expect(authenticate('new-user', 'random-password', false)).rejects.toThrow(
+        'Se ainda não possui conta, escolha Cadastre-se.',
+    )
+    expect(hasSession()).toBe(false)
+})

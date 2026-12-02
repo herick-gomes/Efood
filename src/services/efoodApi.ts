@@ -58,7 +58,18 @@ export async function authenticate(
         body: JSON.stringify({ username, password }),
     }
     if (register) await request('/auth/register/', options)
-    tokens = await request<Tokens>('/auth/token/', options)
+    try {
+        tokens = await request<Tokens>('/auth/token/', options)
+    } catch (error) {
+        if (
+            !register &&
+            error instanceof Error &&
+            /no active account found|invalid credentials|incorrect username|invalid username/i.test(error.message)
+        ) {
+            throw new Error('Usuário ou senha inválidos. Se ainda não possui conta, escolha Cadastre-se.')
+        }
+        throw error
+    }
 }
 export function hasSession(): boolean {
     return tokens !== null
