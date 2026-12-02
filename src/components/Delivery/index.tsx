@@ -27,10 +27,11 @@ export type DeliveryData = {
 type Props = {
     onBack: () => void
     onContinue: (deliveryData: DeliveryData) => void
+    initialData?: DeliveryData | null
 }
 
-const Delivery = ({ onBack, onContinue }: Props) => {
-    const initialValues: DeliveryData = {
+const Delivery = ({ onBack, onContinue, initialData }: Props) => {
+    const initialValues: DeliveryData = initialData || {
         receiver: '',
         address: '',
         city: '',

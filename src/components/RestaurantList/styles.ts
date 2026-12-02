@@ -59,7 +59,7 @@ export const SectionSubtitle = styled.p`
 
 export const List = styled.ul`
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 
   gap: 40px;
 
@@ -71,7 +71,8 @@ export const List = styled.ul`
     width: 100%;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1100px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
   }
 

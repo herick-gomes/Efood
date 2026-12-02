@@ -18,7 +18,7 @@ export const CartContainer = styled.aside`
   top: 0;
   right: 0;
 
-  width: min(420px, 100%);
+  width: min(480px, 100%);
 
   height: 100vh;
   height: 100dvh;
