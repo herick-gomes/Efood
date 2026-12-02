@@ -24,6 +24,12 @@ The earlier six EBAC restaurants (22 products) were imported into the new databa
 ![Real screenshot of the Bella Tavola Italiana restaurant menu](images/efood-bella-desktop.webp)
 *Restored menu from the original project, now served by our own Django API.*
 
+### Mobile responsiveness
+
+<img src="images/efood-home-mobile.webp" alt="Real Efood catalog screenshot at mobile viewport width" width="280" />
+
+*The same published application adapts to a narrow mobile screen.*
+
 ## Architecture and technologies
 
 | Layer | Technology | Responsibility |
