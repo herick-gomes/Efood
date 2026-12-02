@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n'
 import { useState } from 'react'
 
 import {
@@ -30,9 +31,10 @@ const DishCard = ({
     price,
     portion = ''
 }: Props) => {
+    const { t, locale } = useLanguage()
     const [modalOpen, setModalOpen] = useState(false)
 
-    const formattedPrice = price.toLocaleString('pt-BR', {
+    const formattedPrice = price.toLocaleString(locale, {
         style: 'currency',
         currency: 'BRL'
     })
@@ -52,7 +54,7 @@ const DishCard = ({
                     <Price>{formattedPrice}</Price>
 
                     <AddButton type="button" onClick={() => setModalOpen(true)}>
-                        Ver detalhes
+                        {t("Ver detalhes")}
                     </AddButton>
                 </CardContent>
             </Card>
