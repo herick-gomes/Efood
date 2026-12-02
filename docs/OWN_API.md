@@ -4,15 +4,15 @@ The published [Efood frontend](https://efood-kappa-three.vercel.app/) uses the p
 
 ## Catalog
 
-The backend's `GET /api/v1/legacy/restaurantes/` and `GET /api/v1/legacy/restaurantes/{id}/` endpoints preserve the restaurant and dish response shapes expected by the original React components. The data now includes the six original EBAC restaurants restored into Neon, alongside two fictional API demo restaurants. The SQL restoration and repeatable Django import are documented in the [API repository](https://github.com/herick-gomes/efood-api/blob/feat/restore-ebac-catalog/docs/IMPORT_EBAC.md).
+The backend's `GET /api/v1/legacy/restaurantes/` and `GET /api/v1/legacy/restaurantes/{id}/` endpoints preserve the restaurant and dish response shapes expected by the original React components. The data now includes the six original EBAC restaurants restored into Neon, alongside two fictional API demo restaurants. The SQL restoration and repeatable Django import are documented in the [API repository](https://github.com/herick-gomes/efood-api/blob/main/docs/IMPORT_EBAC.md).
 
 The demo catalog does not contain verified user reviews. Restaurants without real rating data do not display fabricated ratings. Missing demo food photos use a local illustration or an explicitly configured illustrative image.
 
 ## Simulated checkout
 
-1. Add dishes from one restaurant to the cart and enter fictional delivery details.
-2. Register or sign in. JWT access/refresh tokens are kept **in memory**, not in `localStorage`; refreshing the page requires authentication again.
-3. The frontend rotates the refresh token before checkout and supplies a fresh UUID `Idempotency-Key` for each checkout intent.
+1. Add dishes from one restaurant to the cart.
+2. Register or sign in before entering fictional delivery details. JWT access/refresh tokens are kept **in memory**, not in `localStorage`; refreshing the page requires authentication again.
+3. Enter fictional delivery details, then review the simulated order. The frontend rotates the refresh token before checkout and supplies a fresh UUID `Idempotency-Key` for each checkout intent.
 4. The backend validates restaurant ownership of the products, stock availability and delivery information, computes totals on the server, records the order and decrements the available demo stock.
 5. The frontend shows the total and order ID returned by the API.
 

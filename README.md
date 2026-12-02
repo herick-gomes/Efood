@@ -8,6 +8,16 @@ A responsive food delivery demo built with **React, TypeScript, Django REST Fram
 
 > **Portfolio-only checkout.** No real payment is charged, no card data is collected, and no delivery takes place. Restaurant and product listings are educational demonstration data.
 
+## Screenshots & case study
+
+Screenshots captured from the live Efood demo at desktop and mobile widths. These show the actual application, not a design mockup.
+
+| Restaurant discovery | Original restaurant menu |
+|:---:|:---:|
+| ![Efood restaurant catalog](docs/images/efood-home-desktop.webp) | ![Bella Tavola Italiana menu](docs/images/efood-bella-desktop.webp) |
+
+**Read the case study:** [English](docs/CASE_STUDY.md) · [Português](docs/ESTUDO_DE_CASO.md) · [Portfolio/Upwork descriptions](docs/UPWORK_PORTFOLIO.md)
+
 ## The application
 
 - Browse restaurants and their menus, see dish photographs, prices and details.
@@ -39,8 +49,8 @@ flowchart LR
 
 1. Open a restaurant and review its dishes.
 2. Add products from **one restaurant** to the cart.
-3. Complete the fictional delivery form.
-4. Register or sign in using a demo account.
+3. Register or sign in using a demo account (authentication comes before the delivery address).
+4. Complete the fictional delivery form.
 5. Confirm the simulated order, with no card information.
 6. See the order number and final amount returned by the backend.
 

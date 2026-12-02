@@ -24,7 +24,7 @@ const Header = () => (
                 <Eyebrow>DELIVERY • RESTAURANTES • EXPERIÊNCIAS</Eyebrow>
 
                 <Title>
-                    Seu próximo prato favorito
+                    Seu próximo prato favorito{' '}
                     <br />
                     está a poucos cliques
                 </Title>
