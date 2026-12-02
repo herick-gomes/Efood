@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n'
 import Dish from '../../models/Dish'
 import DishCard from '../DishCard'
 
@@ -13,14 +14,16 @@ type Props = {
     dishes: Dish[]
 }
 
-const DishList = ({ dishes }: Props) => (
+const DishList = ({ dishes }: Props) => {
+    const { t } = useLanguage()
+    return (
     <Section>
         <div className="container">
             <SectionHeader>
-                <SectionTitle>Explore o cardápio</SectionTitle>
+                <SectionTitle>{t("Explore o cardápio")}</SectionTitle>
 
                 <SectionSubtitle>
-                    Confira os pratos disponíveis e escolha o seu favorito.
+                    {t("Confira os pratos disponíveis e escolha o seu favorito.")}
                 </SectionSubtitle>
             </SectionHeader>
 
@@ -40,6 +43,7 @@ const DishList = ({ dishes }: Props) => (
             </List>
         </div>
     </Section>
-)
+    )
+}
 
 export default DishList
