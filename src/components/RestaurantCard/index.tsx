@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n'
 import {
     Card,
     CardContent,
@@ -30,16 +31,18 @@ const RestaurantCard = ({
     category,
     rating,
     featured = false
-}: Props) => (
+}: Props) => {
+    const { t, locale } = useLanguage()
+    return (
     <Card
         to={`/perfil/${id}`}
-        aria-label={`Ver restaurante ${title}`}
+        aria-label={t("Ver restaurante {name}", { name: title })}
     >
         <RestaurantImage src={image} alt={title} />
 
         <Infos>
-            {featured && <Tag>Destaque da semana</Tag>}
-            <Tag>{categoryLabel(category)}</Tag>
+            {featured && <Tag>{t("Destaque da semana")}</Tag>}
+            <Tag>{t(categoryLabel(category))}</Tag>
         </Infos>
 
         <CardContent>
@@ -47,8 +50,8 @@ const RestaurantCard = ({
                 <Title>{title}</Title>
 
                 {rating > 0 && (
-                    <Rating aria-label={`Avaliação: ${rating} de 5 estrelas`}>
-                        <span>{rating}</span>
+                    <Rating aria-label={t("Avaliação: {rating} de 5 estrelas", { rating })}>
+                        <span>{rating.toLocaleString(locale)}</span>
                         <span aria-hidden="true">★</span>
                     </Rating>
                 )}
@@ -56,9 +59,10 @@ const RestaurantCard = ({
 
             <Description>{description}</Description>
 
-            <ViewButton>Ver restaurante</ViewButton>
+            <ViewButton>{t("Ver restaurante")}</ViewButton>
         </CardContent>
     </Card>
-)
+    )
+}
 
 export default RestaurantCard
