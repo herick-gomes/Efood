@@ -1,3 +1,5 @@
+import LanguageSelector from '../LanguageSelector'
+import { useLanguage } from '../../i18n'
 import { Link } from 'react-router-dom'
 
 import logo from '../../assets/images/logo.svg'
@@ -11,9 +13,12 @@ import {
     Subtitle
 } from './styles'
 
-const Header = () => (
+const Header = () => {
+    const { t } = useLanguage()
+    return (
     <HeaderBar>
         <div className="container">
+            <div className="home-language"><LanguageSelector /></div>
             <Logo>
                 <Link to="/">
                     <img src={logo} alt="efood" />
@@ -21,21 +26,21 @@ const Header = () => (
             </Logo>
 
             <HeroContent>
-                <Eyebrow>DELIVERY • RESTAURANTES • EXPERIÊNCIAS</Eyebrow>
+                <Eyebrow>{t("DELIVERY • RESTAURANTES • EXPERIÊNCIAS")}</Eyebrow>
 
                 <Title>
-                    Seu próximo prato favorito{' '}
+                    {t("Seu próximo prato favorito")}{' '}
                     <br />
-                    está a poucos cliques
+                    {t("está a poucos cliques")}
                 </Title>
 
                 <Subtitle>
-                    Conheça restaurantes, descubra novos sabores e faça seu pedido
-                    sem sair de casa.
+                    {t("Conheça restaurantes, descubra novos sabores e faça seu pedido sem sair de casa.")}
                 </Subtitle>
             </HeroContent>
         </div>
     </HeaderBar>
-)
+    )
+}
 
 export default Header
