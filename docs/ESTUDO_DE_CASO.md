@@ -24,6 +24,12 @@ Os **6 restaurantes e 22 pratos originais** foram migrados de forma não destrut
 ![Cardápio real da Bella Tavola Italiana](images/efood-bella-desktop.webp)
 *Um restaurante do Efood original, agora servido pela API Django.*
 
+### Responsividade no celular
+
+<img src="images/efood-home-mobile.webp" alt="Captura real do Efood no formato de celular" width="280" />
+
+*A mesma aplicação publicada se adapta à largura de um celular.*
+
 ## Arquitetura
 
 | Camada | Tecnologias | Responsabilidade |

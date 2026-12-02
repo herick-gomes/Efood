@@ -16,6 +16,10 @@ Screenshots captured from the live Efood demo at desktop and mobile widths. Thes
 |:---:|:---:|
 | ![Efood restaurant catalog](docs/images/efood-home-desktop.webp) | ![Bella Tavola Italiana menu](docs/images/efood-bella-desktop.webp) |
 
+**Mobile preview**
+
+<img src="docs/images/efood-home-mobile.webp" alt="Real screenshot of Efood restaurant catalog at a mobile viewport" width="280" />
+
 **Read the case study:** [English](docs/CASE_STUDY.md) · [Português](docs/ESTUDO_DE_CASO.md) · [Portfolio/Upwork descriptions](docs/UPWORK_PORTFOLIO.md)
 
 ## The application
