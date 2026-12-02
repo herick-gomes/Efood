@@ -1,3 +1,5 @@
+import LanguageSelector from '../LanguageSelector'
+import { useLanguage } from '../../i18n'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useSelector } from 'react-redux'
@@ -17,26 +19,27 @@ import {
 } from './styles'
 
 const ProfileHeader = () => {
+    const { t } = useLanguage()
     const [cartOpen, setCartOpen] = useState(false)
 
     const items = useSelector((state: RootState) => state.cart.items)
 
     const cartLabel =
         items.length === 1
-            ? '1 item no carrinho'
-            : items.length + ' itens no carrinho'
+            ? t('1 item no carrinho')
+            : t('{count} itens no carrinho', { count: items.length })
 
     return (
         <>
             <HeaderBar>
                 <HeaderContent className="container">
-                    <Navigation to="/" aria-label="Voltar aos restaurantes">
-                        <DesktopText>← Restaurantes</DesktopText>
-                        <MobileText aria-hidden="true">← Voltar</MobileText>
-                    </Navigation>
+                    <div className="profile-navigation"><Navigation to="/" aria-label={t("Voltar aos restaurantes")}>
+                        <DesktopText>{t("← Restaurantes")}</DesktopText>
+                        <MobileText aria-hidden="true">{t("← Voltar")}</MobileText>
+                    </Navigation><LanguageSelector /></div>
 
                     <Logo>
-                        <Link to="/" aria-label="Efood — página inicial">
+                        <Link to="/" aria-label={t("Efood — página inicial")}>
                             <img src={logo} alt="efood" />
                         </Link>
                     </Logo>
@@ -47,7 +50,7 @@ const ProfileHeader = () => {
                         onClick={() => setCartOpen(true)}
                     >
                         <DesktopText>{cartLabel}</DesktopText>
-                        <MobileText aria-hidden="true">Carrinho ({items.length})</MobileText>
+                        <MobileText aria-hidden="true">{t('Carrinho')} ({items.length})</MobileText>
                     </Cart>
                 </HeaderContent>
             </HeaderBar>
