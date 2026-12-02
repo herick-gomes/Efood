@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n'
 import { ChangeEvent, FormEvent, useState } from 'react'
 import { authenticate } from '../../services/efoodApi'
 import {
@@ -17,6 +18,7 @@ type Props = {
 }
 
 const AuthStep = ({ initialError, onAuthenticated, onBack }: Props) => {
+    const { t } = useLanguage()
     const [register, setRegister] = useState(false)
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
@@ -45,24 +47,24 @@ const AuthStep = ({ initialError, onAuthenticated, onBack }: Props) => {
     }
 
     return (
-        <section aria-label="Identificação para pedido simulado">
-            <Title>{register ? 'Criar conta de demonstração' : 'Entrar na sua conta'}</Title>
+        <section aria-label={t("Identificação para pedido simulado")}>
+            <Title>{register ? t("Criar conta de demonstração") : t("Entrar na sua conta")}</Title>
             <Subtitle>
                 {register
-                    ? 'Cadastre um usuário novo neste Efood. Use uma senha exclusiva para testar o pedido.'
-                    : 'Entre com um usuário já cadastrado neste Efood. Se é sua primeira visita, escolha Cadastre-se.'}
+                    ? t("Cadastre um usuário novo neste Efood. Use uma senha exclusiva para testar o pedido.")
+                    : t("Entre com um usuário já cadastrado neste Efood. Se é sua primeira visita, escolha Cadastre-se.")}
             </Subtitle>
 
             {(authError || initialError) && (
                 <CheckoutError role="alert">
-                    <strong>Não foi possível continuar</strong>
-                    <span>{authError || initialError}</span>
+                    <strong>{t("Não foi possível continuar")}</strong>
+                    <span>{t(authError || initialError || '')}</span>
                 </CheckoutError>
             )}
 
             <form onSubmit={signIn}>
                 <FieldGroup>
-                    <Label htmlFor="checkout-username">Usuário</Label>
+                    <Label htmlFor="checkout-username">{t("Usuário")}</Label>
                     <input
                         id="checkout-username"
                         name="username"
@@ -75,7 +77,7 @@ const AuthStep = ({ initialError, onAuthenticated, onBack }: Props) => {
                     />
                 </FieldGroup>
                 <FieldGroup>
-                    <Label htmlFor="checkout-password">Senha</Label>
+                    <Label htmlFor="checkout-password">{t("Senha")}</Label>
                     <input
                         id="checkout-password"
                         name="password"
@@ -92,12 +94,12 @@ const AuthStep = ({ initialError, onAuthenticated, onBack }: Props) => {
                 </FieldGroup>
                 {register && (
                     <Subtitle id="password-help">
-                        Use pelo menos 10 caracteres. Evite senhas comuns e dados parecidos com seu usuário.
+                        {t("Use pelo menos 10 caracteres. Evite senhas comuns e dados parecidos com seu usuário.")}
                     </Subtitle>
                 )}
                 <ButtonsContainer>
                     <Button type="submit" disabled={busy}>
-                        {busy ? 'Verificando...' : register ? 'Criar conta e continuar' : 'Entrar e continuar'}
+                        {busy ? t("Verificando...") : register ? t("Criar conta e continuar") : t("Entrar e continuar")}
                     </Button>
                     <Button
                         type="button"
@@ -108,14 +110,14 @@ const AuthStep = ({ initialError, onAuthenticated, onBack }: Props) => {
                             setAuthError('')
                         }}
                     >
-                        {register ? 'Já tem conta? Entrar' : 'Primeira vez? Cadastre-se'}
+                        {register ? t("Já tem conta? Entrar") : t("Primeira vez? Cadastre-se")}
                     </Button>
                 </ButtonsContainer>
             </form>
 
             <ButtonsContainer>
                 <Button type="button" $secondary onClick={onBack} disabled={busy}>
-                    Voltar ao carrinho
+                    {t("Voltar ao carrinho")}
                 </Button>
             </ButtonsContainer>
         </section>

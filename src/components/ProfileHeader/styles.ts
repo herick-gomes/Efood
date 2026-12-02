@@ -29,7 +29,7 @@ export const HeaderBar = styled.header`
   border-bottom: 1px solid rgba(230, 103, 103, 0.12);
 
   @media (max-width: 640px) {
-    height: 64px;
+    height: 80px;
   }
 `
 
@@ -38,6 +38,8 @@ export const HeaderContent = styled.div`
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   column-gap: 16px;
+  .profile-navigation { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
+  @media(max-width: 640px) { .profile-navigation { flex-direction: column; align-items: flex-start; gap: 4px; } }
   height: 100%;
 
   @media (max-width: 640px) {
@@ -101,7 +103,7 @@ export const Logo = styled.div`
   }
 
   @media (max-width: 640px) {
-    width: 90px;
+    width: 76px;
   }
 `
 

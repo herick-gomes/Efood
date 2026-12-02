@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n'
 import {
     Button,
     ConfirmationIcon,
@@ -13,30 +14,32 @@ type Props = {
     onFinish: () => void
 }
 
-const Confirmation = ({ orderId, onFinish }: Props) => (
+const Confirmation = ({ orderId, onFinish }: Props) => {
+    const { t } = useLanguage()
+    return (
     <SuccessCard>
         <ConfirmationIcon>✓</ConfirmationIcon>
 
-        <Title>Pedido de demonstração confirmado!</Title>
+        <Title>{t("Pedido de demonstração confirmado!")}</Title>
 
         <Description>
-            Seu pedido foi registrado pela API Efood. Nenhum valor foi cobrado
-            e nenhuma entrega real será realizada.
+            {t("Seu pedido foi registrado pela API Efood. Nenhum valor foi cobrado e nenhuma entrega real será realizada.")}
         </Description>
 
         <OrderCode>
-            <OrderLabel>Número do pedido</OrderLabel>
+            <OrderLabel>{t("Número do pedido")}</OrderLabel>
             <strong>{orderId}</strong>
         </OrderCode>
 
         <Description>
-            Esta demonstração permite testar o fluxo de compra com segurança.
+            {t("Esta demonstração permite testar o fluxo de compra com segurança.")}
         </Description>
 
         <Button type="button" onClick={onFinish}>
-            Voltar ao restaurante
+            {t("Voltar ao restaurante")}
         </Button>
     </SuccessCard>
-)
+    )
+}
 
 export default Confirmation

@@ -53,6 +53,8 @@ export const HeaderBar = styled.header`
     align-items: center;
   }
 
+  .home-language { position: absolute; top: 0; right: 0; }
+  @media (max-width: 480px) { .home-language { position: static; order: 1; margin-top: 14px; } .container > :last-child { order: 2; } }
   @media (max-width: 768px) {
     min-height: 410px;
     padding: 28px 0 56px;

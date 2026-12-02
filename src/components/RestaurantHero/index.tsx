@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n'
 import {
     Hero,
     Overlay,
@@ -13,18 +14,21 @@ type Props = {
     image: string
 }
 
-const RestaurantHero = ({ category, name, image }: Props) => (
+const RestaurantHero = ({ category, name, image }: Props) => {
+    const { t } = useLanguage()
+    return (
     <Hero image={image}>
         <Overlay>
             <div className="container">
                 <RestaurantInfo>
-                    <Category>{categoryLabel(category)}</Category>
+                    <Category>{t(categoryLabel(category))}</Category>
 
                     <RestaurantName>{name}</RestaurantName>
                 </RestaurantInfo>
             </div>
         </Overlay>
     </Hero>
-)
+    )
+}
 
 export default RestaurantHero

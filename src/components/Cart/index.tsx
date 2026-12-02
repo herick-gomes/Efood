@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
@@ -44,6 +45,7 @@ type Props = {
 type CheckoutStep = 'cart' | 'auth' | 'delivery' | 'payment' | 'confirmation'
 
 const Cart = ({ isOpen, onClose }: Props) => {
+    const { t, locale } = useLanguage()
     const dispatch = useDispatch()
 
     const items = useSelector((state: RootState) => state.cart.items)
@@ -60,7 +62,7 @@ const Cart = ({ isOpen, onClose }: Props) => {
         return accumulator + item.preco
     }, 0)
 
-    const formattedTotal = total.toLocaleString('pt-BR', {
+    const formattedTotal = total.toLocaleString(locale, {
         style: 'currency',
         currency: 'BRL',
     })
@@ -162,22 +164,22 @@ const Cart = ({ isOpen, onClose }: Props) => {
 
     const getStepTitle = () => {
         if (step === 'auth') {
-            return 'Identificação'
+            return t("Identificação")
         }
 
         if (step === 'delivery') {
-            return 'Entrega'
+            return t("Entrega")
         }
 
         if (step === 'payment') {
-            return 'Revisão do pedido'
+            return t("Revisão do pedido")
         }
 
         if (step === 'confirmation') {
-            return 'Pedido confirmado'
+            return t("Pedido confirmado")
         }
 
-        return 'Seu carrinho'
+        return t("Seu carrinho")
     }
 
     if (!isOpen) {
@@ -195,7 +197,7 @@ const Cart = ({ isOpen, onClose }: Props) => {
             <CartContainer
                 role="dialog"
                 aria-modal="true"
-                aria-label="Carrinho de compras"
+                aria-label={t("Carrinho de compras")}
                 onClick={(event) => event.stopPropagation()}
             >
                 <CartHeader>
@@ -205,8 +207,8 @@ const Cart = ({ isOpen, onClose }: Props) => {
                         {step === 'cart' && items.length > 0 && (
                             <CartSubtitle>
                                 {items.length === 1
-                                    ? '1 item selecionado'
-                                    : `${items.length} itens selecionados`}
+                                    ? t("1 item selecionado")
+                                    : t("{count} itens selecionados", { count: items.length })}
                             </CartSubtitle>
                         )}
                     </div>
@@ -214,7 +216,7 @@ const Cart = ({ isOpen, onClose }: Props) => {
                     <CloseButton
                         type="button"
                         onClick={closeCart}
-                        aria-label="Fechar carrinho"
+                        aria-label={t("Fechar carrinho")}
                         disabled={isLoading}
                     >
                         ×
@@ -240,7 +242,7 @@ const Cart = ({ isOpen, onClose }: Props) => {
 
                                                 <CartItemPrice>
                                                     {item.preco.toLocaleString(
-                                                        'pt-BR',
+                                                        locale,
                                                         {
                                                             style: 'currency',
                                                             currency: 'BRL',
@@ -254,7 +256,7 @@ const Cart = ({ isOpen, onClose }: Props) => {
                                                 onClick={() =>
                                                     dispatch(remove(item.id))
                                                 }
-                                                aria-label={`Remover ${item.nome} do carrinho`}
+                                                aria-label={t("Remover {name} do carrinho", { name: item.nome })}
                                             >
                                                 <RemoveIcon
                                                     src={lixeira}
@@ -266,7 +268,7 @@ const Cart = ({ isOpen, onClose }: Props) => {
                                 </CartList>
 
                                 <Total>
-                                    <TotalLabel>Total do pedido</TotalLabel>
+                                    <TotalLabel>{t("Total do pedido")}</TotalLabel>
                                     <TotalValue>{formattedTotal}</TotalValue>
                                 </Total>
 
@@ -274,17 +276,17 @@ const Cart = ({ isOpen, onClose }: Props) => {
                                     type="button"
                                     onClick={beginCheckout}
                                 >
-                                    Continuar pedido
+                                    {t("Continuar pedido")}
                                 </CartButton>
                             </>
                         ) : (
                             <EmptyState>
                                 <EmptyIcon>🛒</EmptyIcon>
 
-                                <EmptyMessage>Seu carrinho está vazio</EmptyMessage>
+                                <EmptyMessage>{t("Seu carrinho está vazio")}</EmptyMessage>
 
                                 <EmptyDescription>
-                                    Explore o cardápio e escolha um prato para começar.
+                                    {t("Explore o cardápio e escolha um prato para começar.")}
                                 </EmptyDescription>
                             </EmptyState>
                         )}
@@ -327,8 +329,8 @@ const Cart = ({ isOpen, onClose }: Props) => {
                 {step === 'confirmation' && (
                     <>
                         <CartSubtitle>
-                            Pedido simulado · total confirmado:{' '}
-                            {Number(confirmedTotal).toLocaleString('pt-BR', {
+                            {t("Pedido simulado · total confirmado:")}{' '}
+                            {Number(confirmedTotal).toLocaleString(locale, {
                                 style: 'currency',
                                 currency: 'BRL',
                             })}

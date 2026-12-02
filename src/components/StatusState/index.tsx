@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n'
 import {
     ActionButton,
     Description,
@@ -20,20 +21,23 @@ const StatusState = ({
     loading = false,
     actionLabel,
     onAction
-}: Props) => (
+}: Props) => {
+    const { t } = useLanguage()
+    return (
     <StateContainer>
         {loading && <Spinner aria-hidden="true" />}
 
-        <Title>{title}</Title>
+        <Title>{t(title)}</Title>
 
-        <Description>{description}</Description>
+        <Description>{t(description)}</Description>
 
         {!loading && actionLabel && onAction && (
             <ActionButton type="button" onClick={onAction}>
-                {actionLabel}
+                {t(actionLabel)}
             </ActionButton>
         )}
     </StateContainer>
-)
+    )
+}
 
 export default StatusState

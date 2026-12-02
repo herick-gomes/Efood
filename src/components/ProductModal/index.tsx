@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n'
 import { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 
@@ -37,6 +38,7 @@ const ProductModal = ({
     price,
     portion
 }: Props) => {
+    const { t, locale } = useLanguage()
     const dispatch = useDispatch()
 
     useEffect(() => {
@@ -65,7 +67,7 @@ const ProductModal = ({
         return null
     }
 
-    const formattedPrice = price.toLocaleString('pt-BR', {
+    const formattedPrice = price.toLocaleString(locale, {
         style: 'currency',
         currency: 'BRL'
     })
@@ -96,7 +98,7 @@ const ProductModal = ({
                 <CloseButton
                     type="button"
                     onClick={onClose}
-                    aria-label="Fechar detalhes do produto"
+                    aria-label={t("Fechar detalhes do produto")}
                 >
                     ×
                 </CloseButton>
@@ -113,7 +115,7 @@ const ProductModal = ({
                     <Price>{formattedPrice}</Price>
 
                     <PurchaseButton type="button" onClick={addToCart}>
-                        Adicionar ao carrinho
+                        {t("Adicionar ao carrinho")}
                     </PurchaseButton>
                 </ModalContent>
             </ModalContainer>

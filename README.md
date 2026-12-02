@@ -24,6 +24,8 @@ Screenshots captured from the live Efood demo at desktop and mobile widths. Thes
 
 ## The application
 
+- Switch between English (EN-US, default), Brazilian Portuguese (PT-BR) and Spanish (ES). The preference is saved in the browser, and currency formatting remains BRL. Catalog content supplied by the API is preserved in its original language.
+
 - Browse restaurants and their menus, see dish photographs, prices and details.
 - Add dishes to a persistent cart powered by Redux Toolkit and `localStorage`.
 - Enter a delivery address using Formik/Yup validation.

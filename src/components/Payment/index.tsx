@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n'
 import { useState } from 'react'
 import { logout } from '../../services/efoodApi'
 import {
@@ -28,6 +29,7 @@ const Payment = ({
     onChangeAccount,
     onSubmitPayment,
 }: Props) => {
+    const { t, locale } = useLanguage()
     const [changingAccount, setChangingAccount] = useState(false)
     const busy = isLoading || changingAccount
 
@@ -44,37 +46,35 @@ const Payment = ({
     }
 
     return (
-        <section aria-label="Revisão do pedido simulado">
-            <Title>Revise seu pedido</Title>
+        <section aria-label={t("Revisão do pedido simulado")}>
+            <Title>{t("Revise seu pedido")}</Title>
             <Subtitle>
-                Esta compra é uma demonstração. Nenhum pagamento será cobrado e
-                nenhuma entrega real será realizada. Não informe dados de cartão.
+                {t("Esta compra é uma demonstração. Nenhum pagamento será cobrado e nenhuma entrega real será realizada. Não informe dados de cartão.")}
             </Subtitle>
             <PriceBox>
-                <PriceLabel>Total estimado</PriceLabel>
+                <PriceLabel>{t("Total estimado")}</PriceLabel>
                 <PriceValue>
-                    {total.toLocaleString('pt-BR', {
+                    {total.toLocaleString(locale, {
                         style: 'currency',
                         currency: 'BRL',
                     })}
                 </PriceValue>
             </PriceBox>
             <Subtitle>
-                A API verifica o preço e a disponibilidade antes de registrar o pedido.
-                O valor final será exibido após a confirmação.
+                {t("A API verifica o preço e a disponibilidade antes de registrar o pedido. O valor final será exibido após a confirmação.")}
             </Subtitle>
             {error && (
                 <CheckoutError role="alert">
-                    <strong>Não foi possível concluir o pedido</strong>
-                    <span>{error}</span>
+                    <strong>{t("Não foi possível concluir o pedido")}</strong>
+                    <span>{t(error)}</span>
                 </CheckoutError>
             )}
             <ButtonsContainer>
                 <Button type="button" onClick={onSubmitPayment} disabled={busy}>
-                    {isLoading ? 'Registrando pedido...' : 'Confirmar pedido simulado'}
+                    {isLoading ? t("Registrando pedido...") : t("Confirmar pedido simulado")}
                 </Button>
                 <Button type="button" $secondary onClick={onBack} disabled={busy}>
-                    Voltar ao endereço
+                    {t("Voltar ao endereço")}
                 </Button>
                 <Button
                     type="button"
@@ -82,7 +82,7 @@ const Payment = ({
                     onClick={changeAccount}
                     disabled={busy}
                 >
-                    {changingAccount ? 'Saindo...' : 'Trocar conta'}
+                    {changingAccount ? t("Saindo...") : t("Trocar conta")}
                 </Button>
             </ButtonsContainer>
         </section>

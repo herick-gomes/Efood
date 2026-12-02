@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n'
 import { Formik } from 'formik'
 import * as Yup from 'yup'
 import InputMask from 'react-input-mask'
@@ -31,6 +32,7 @@ type Props = {
 }
 
 const Delivery = ({ onBack, onContinue, initialData }: Props) => {
+    const { t } = useLanguage()
     const initialValues: DeliveryData = initialData || {
         receiver: '',
         address: '',
@@ -72,19 +74,19 @@ const Delivery = ({ onBack, onContinue, initialData }: Props) => {
         >
             {({ errors, touched, values, handleChange, handleBlur }) => (
                 <Form>
-                    <Title>Dados de entrega</Title>
+                    <Title>{t("Dados de entrega")}</Title>
 
                     <Subtitle>
-                        Informe um endereço fictício para simular a entrega.
+                        {t("Informe um endereço fictício para simular a entrega.")}
                     </Subtitle>
 
                     <FieldGroup>
-                        <Label htmlFor="receiver">Nome de quem recebe</Label>
+                        <Label htmlFor="receiver">{t("Nome de quem recebe")}</Label>
 
                         <Input
                             id="receiver"
                             name="receiver"
-                            placeholder="Nome completo"
+                            placeholder={t("Nome completo")}
                             autoComplete="name"
                             value={values.receiver}
                             onChange={handleChange}
@@ -93,17 +95,17 @@ const Delivery = ({ onBack, onContinue, initialData }: Props) => {
                         />
 
                         {errors.receiver && touched.receiver && (
-                            <ErrorMessage>{errors.receiver}</ErrorMessage>
+                            <ErrorMessage>{t(errors.receiver)}</ErrorMessage>
                         )}
                     </FieldGroup>
 
                     <FieldGroup>
-                        <Label htmlFor="address">Endereço</Label>
+                        <Label htmlFor="address">{t("Endereço")}</Label>
 
                         <Input
                             id="address"
                             name="address"
-                            placeholder="Rua ou avenida"
+                            placeholder={t("Rua ou avenida")}
                             autoComplete="street-address"
                             value={values.address}
                             onChange={handleChange}
@@ -112,17 +114,17 @@ const Delivery = ({ onBack, onContinue, initialData }: Props) => {
                         />
 
                         {errors.address && touched.address && (
-                            <ErrorMessage>{errors.address}</ErrorMessage>
+                            <ErrorMessage>{t(errors.address)}</ErrorMessage>
                         )}
                     </FieldGroup>
 
                     <FieldGroup>
-                        <Label htmlFor="city">Cidade</Label>
+                        <Label htmlFor="city">{t("Cidade")}</Label>
 
                         <Input
                             id="city"
                             name="city"
-                            placeholder="Cidade"
+                            placeholder={t("Cidade")}
                             autoComplete="address-level2"
                             value={values.city}
                             onChange={handleChange}
@@ -131,13 +133,13 @@ const Delivery = ({ onBack, onContinue, initialData }: Props) => {
                         />
 
                         {errors.city && touched.city && (
-                            <ErrorMessage>{errors.city}</ErrorMessage>
+                            <ErrorMessage>{t(errors.city)}</ErrorMessage>
                         )}
                     </FieldGroup>
 
                     <Row>
                         <FieldGroup>
-                            <Label htmlFor="zipCode">CEP</Label>
+                            <Label htmlFor="zipCode">{t("CEP")}</Label>
 
                             <InputMask
                                 id="zipCode"
@@ -154,12 +156,12 @@ const Delivery = ({ onBack, onContinue, initialData }: Props) => {
                             />
 
                             {errors.zipCode && touched.zipCode && (
-                                <ErrorMessage>{errors.zipCode}</ErrorMessage>
+                                <ErrorMessage>{t(errors.zipCode)}</ErrorMessage>
                             )}
                         </FieldGroup>
 
                         <FieldGroup>
-                            <Label htmlFor="number">Número</Label>
+                            <Label htmlFor="number">{t("Número")}</Label>
 
                             <Input
                                 id="number"
@@ -173,18 +175,18 @@ const Delivery = ({ onBack, onContinue, initialData }: Props) => {
                             />
 
                             {errors.number && touched.number && (
-                                <ErrorMessage>{errors.number}</ErrorMessage>
+                                <ErrorMessage>{t(errors.number)}</ErrorMessage>
                             )}
                         </FieldGroup>
                     </Row>
 
                     <FieldGroup>
-                        <Label htmlFor="complement">Complemento</Label>
+                        <Label htmlFor="complement">{t("Complemento")}</Label>
 
                         <Input
                             id="complement"
                             name="complement"
-                            placeholder="Apartamento, bloco, referência... (opcional)"
+                            placeholder={t("Apartamento, bloco, referência... (opcional)")}
                             autoComplete="address-line2"
                             value={values.complement}
                             onChange={handleChange}
@@ -193,10 +195,10 @@ const Delivery = ({ onBack, onContinue, initialData }: Props) => {
                     </FieldGroup>
 
                     <ButtonsContainer>
-                        <Button type="submit">Continuar</Button>
+                        <Button type="submit">{t("Continuar")}</Button>
 
                         <Button type="button" $secondary onClick={onBack}>
-                            Voltar ao carrinho
+                            {t("Voltar ao carrinho")}
                         </Button>
                     </ButtonsContainer>
                 </Form>
