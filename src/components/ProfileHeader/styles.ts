@@ -5,7 +5,12 @@ import fundoHeader from '../../assets/images/fundo-header.png'
 import { cores } from '../../styles'
 
 export const HeaderBar = styled.header`
-  min-height: 140px;
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  height: 72px;
+
+  box-shadow: 0 4px 18px rgba(70, 35, 25, 0.06);
 
   background-color: ${cores.salmaoClaro};
 
@@ -23,33 +28,20 @@ export const HeaderBar = styled.header`
 
   border-bottom: 1px solid rgba(230, 103, 103, 0.12);
 
-  @media (max-width: 768px) {
-    min-height: auto;
-
-    padding: 20px 0;
+  @media (max-width: 640px) {
+    height: 64px;
   }
 `
 
 export const HeaderContent = styled.div`
-  position: relative;
-
-  min-height: 140px;
-
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
+  column-gap: 16px;
+  height: 100%;
 
-  @media (max-width: 768px) {
-    min-height: auto;
-
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-      'logo logo'
-      'navigation cart';
-
-    column-gap: 12px;
-    row-gap: 18px;
+  @media (max-width: 640px) {
+    column-gap: 8px;
   }
 `
 
@@ -72,12 +64,15 @@ export const Navigation = styled(Link)`
     transform: translateX(-3px);
   }
 
-  @media (max-width: 768px) {
-    grid-area: navigation;
+  justify-self: start;
 
-    justify-self: start;
+  &:focus-visible {
+    outline: 2px solid ${cores.salmaoEscuro};
+    outline-offset: 4px;
+  }
 
-    font-size: 14px;
+  @media (max-width: 640px) {
+    font-size: 13px;
   }
 
   @media (max-width: 360px) {
@@ -86,12 +81,8 @@ export const Navigation = styled(Link)`
 `
 
 export const Logo = styled.div`
-  position: absolute;
-  left: 50%;
-
-  width: 125px;
-
-  transform: translateX(-50%);
+  width: 112px;
+  justify-self: center;
 
   a {
     display: block;
@@ -109,20 +100,13 @@ export const Logo = styled.div`
     width: 100%;
   }
 
-  @media (max-width: 768px) {
-    position: static;
-
-    grid-area: logo;
-
-    width: 112px;
-
-    justify-self: center;
-
-    transform: none;
+  @media (max-width: 640px) {
+    width: 90px;
   }
 `
 
 export const Cart = styled.button`
+  justify-self: end;
   min-height: 42px;
 
   padding: 0 18px;
@@ -152,24 +136,28 @@ export const Cart = styled.button`
     transform: translateY(-1px);
   }
 
-  @media (max-width: 768px) {
-    max-width: 100%;
-    white-space: normal;
-    text-align: center;
-    grid-area: cart;
-
-    min-height: 40px;
-
-    padding: 0 14px;
-
-    justify-self: end;
-
-    font-size: 13px;
+  @media (max-width: 640px) {
+    min-height: 38px;
+    padding: 0 9px;
+    font-size: 12px;
   }
 
   @media (max-width: 360px) {
     padding: 0 10px;
 
     font-size: 12px;
+  }
+`
+export const DesktopText = styled.span`
+  @media (max-width: 640px) {
+    display: none;
+  }
+`
+
+export const MobileText = styled.span`
+  display: none;
+
+  @media (max-width: 640px) {
+    display: inline;
   }
 `

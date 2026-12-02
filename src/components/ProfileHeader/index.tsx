@@ -8,9 +8,11 @@ import CartComponent from '../Cart'
 
 import {
     Cart,
+    DesktopText,
     HeaderBar,
     HeaderContent,
     Logo,
+    MobileText,
     Navigation
 } from './styles'
 
@@ -22,22 +24,30 @@ const ProfileHeader = () => {
     const cartLabel =
         items.length === 1
             ? '1 item no carrinho'
-            : `${items.length} itens no carrinho`
+            : items.length + ' itens no carrinho'
 
     return (
         <>
             <HeaderBar>
                 <HeaderContent className="container">
-                    <Navigation to="/">← Restaurantes</Navigation>
+                    <Navigation to="/" aria-label="Voltar aos restaurantes">
+                        <DesktopText>← Restaurantes</DesktopText>
+                        <MobileText aria-hidden="true">← Voltar</MobileText>
+                    </Navigation>
 
                     <Logo>
-                        <Link to="/">
+                        <Link to="/" aria-label="Efood — página inicial">
                             <img src={logo} alt="efood" />
                         </Link>
                     </Logo>
 
-                    <Cart type="button" onClick={() => setCartOpen(true)}>
-                        {cartLabel}
+                    <Cart
+                        type="button"
+                        aria-label={cartLabel}
+                        onClick={() => setCartOpen(true)}
+                    >
+                        <DesktopText>{cartLabel}</DesktopText>
+                        <MobileText aria-hidden="true">Carrinho ({items.length})</MobileText>
                     </Cart>
                 </HeaderContent>
             </HeaderBar>
