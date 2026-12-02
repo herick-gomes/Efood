@@ -1,3 +1,4 @@
+import '@testing-library/jest-dom'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { LanguageProvider, readLanguage, translate } from './i18n'
 import LanguageSelector from './components/LanguageSelector'
