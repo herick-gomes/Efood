@@ -144,3 +144,43 @@ test('switching accounts returns to authentication, preserving delivery data', (
     fireEvent.click(screen.getByRole('button', { name: 'Concluir autenticação teste' }))
     expect(screen.getByRole('button', { name: 'Submit test order' })).toBeTruthy()
 })
+
+
+test('a successful order clears the cart even if confirmation is closed using X', async () => {
+    Object.defineProperty(global, 'crypto', {
+        value: { randomUUID: () => '11111111-1111-4111-8111-111111111111' },
+        configurable: true,
+    })
+    session.mockReturnValue(true)
+    place.mockResolvedValueOnce({ id: 'confirmed-order', total: '25.50' })
+    const onClose = renderCart()
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar pedido' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Continue test delivery' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Submit test order' }))
+    await screen.findByText('Pedido de demonstração confirmado!')
+    fireEvent.click(screen.getByRole('button', { name: 'Fechar carrinho' }))
+    expect(onClose).toHaveBeenCalledTimes(1)
+    expect(screen.getByText('Seu carrinho está vazio')).toBeTruthy()
+})
+
+test('closing and reopening checkout after a failed response preserves the retry key', async () => {
+    let sequence = 0
+    Object.defineProperty(global, 'crypto', {
+        value: { randomUUID: () => 'key-' + ++sequence },
+        configurable: true,
+    })
+    session.mockReturnValue(true)
+    place.mockRejectedValueOnce(new Error('Network unavailable'))
+        .mockResolvedValueOnce({ id: 'saved-order', total: '25.50' })
+    renderCart()
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar pedido' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Continue test delivery' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Submit test order' }))
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('Network unavailable'))
+    fireEvent.click(screen.getByRole('button', { name: 'Fechar carrinho' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar pedido' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Continue test delivery' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Submit test order' }))
+    await screen.findByText('Pedido de demonstração confirmado!')
+    expect(place.mock.calls[0][1]).toEqual(place.mock.calls[1][1])
+})
