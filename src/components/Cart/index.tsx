@@ -72,7 +72,8 @@ const Cart = ({ isOpen, onClose }: Props) => {
         setCheckoutError('')
         setIsLoading(false)
         setDeliveryData(null)
-        intent.current = null
+        setOrderId('')
+        setConfirmedTotal('')
 
         onClose()
     }, [onClose])
@@ -132,6 +133,8 @@ const Cart = ({ isOpen, onClose }: Props) => {
             const order = await placeOrder(payload, intent.current.key)
             setOrderId(order.id)
             setConfirmedTotal(order.total)
+            dispatch(clear())
+            intent.current = null
             setStep('confirmation')
         } catch (error) {
             if (!hasSession()) {

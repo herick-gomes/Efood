@@ -56,11 +56,11 @@ flowchart LR
 1. Open a restaurant and review its dishes.
 2. Add products from **one restaurant** to the cart.
 3. Register or sign in using a demo account (authentication comes before the delivery address).
-4. Complete the fictional delivery form.
+4. Complete the fictional delivery form or use the sample-data button; do not enter real addresses.
 5. Confirm the simulated order, with no card information.
 6. See the order number and final amount returned by the backend.
 
-The cart currently represents one unit per selected product. The backend accepts orders from **one restaurant at a time**; mixing products from multiple restaurants in a single order produces a validation error. The API prices items independently of the displayed frontend estimate, preventing the client from choosing the charged amount. Stock changes are simulated for portfolio purposes, not real inventory fulfillment.
+Successful orders clear the cart immediately, including when the confirmation is dismissed. The current checkout preserves its idempotency key for same-payload retries even when the drawer is closed. The cart currently represents one unit per selected product. The backend accepts orders from **one restaurant at a time**; mixing products from multiple restaurants in a single order produces a validation error. The API prices items independently of the displayed frontend estimate, preventing the client from choosing the charged amount. Stock changes are simulated for portfolio purposes, not real inventory fulfillment.
 
 ### Backend behaviors worth reviewing
 

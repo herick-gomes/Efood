@@ -25,6 +25,15 @@ export type DeliveryData = {
     complement: string
 }
 
+const demoDelivery: DeliveryData = {
+    receiver: 'Demo Customer',
+    address: 'Example Street',
+    city: 'Example City',
+    zipCode: '00000-000',
+    number: '10',
+    complement: 'Demo only'
+}
+
 type Props = {
     onBack: () => void
     onContinue: (deliveryData: DeliveryData) => void
@@ -72,13 +81,17 @@ const Delivery = ({ onBack, onContinue, initialData }: Props) => {
             validationSchema={validationSchema}
             onSubmit={(values) => onContinue(values)}
         >
-            {({ errors, touched, values, handleChange, handleBlur }) => (
+            {({ errors, touched, values, handleChange, handleBlur, setValues }) => (
                 <Form>
                     <Title>{t("Dados de entrega")}</Title>
 
                     <Subtitle>
                         {t("Informe um endereço fictício para simular a entrega.")}
                     </Subtitle>
+
+                    <Button type="button" $secondary onClick={() => void setValues(demoDelivery)} style={{ marginBottom: 20 }}>
+                        {t("Preencher com dados fictícios")}
+                    </Button>
 
                     <FieldGroup>
                         <Label htmlFor="receiver">{t("Nome de quem recebe")}</Label>
@@ -87,7 +100,7 @@ const Delivery = ({ onBack, onContinue, initialData }: Props) => {
                             id="receiver"
                             name="receiver"
                             placeholder={t("Nome completo")}
-                            autoComplete="name"
+                            autoComplete="off"
                             value={values.receiver}
                             onChange={handleChange}
                             onBlur={handleBlur}
@@ -106,7 +119,7 @@ const Delivery = ({ onBack, onContinue, initialData }: Props) => {
                             id="address"
                             name="address"
                             placeholder={t("Rua ou avenida")}
-                            autoComplete="street-address"
+                            autoComplete="off"
                             value={values.address}
                             onChange={handleChange}
                             onBlur={handleBlur}
@@ -125,7 +138,7 @@ const Delivery = ({ onBack, onContinue, initialData }: Props) => {
                             id="city"
                             name="city"
                             placeholder={t("Cidade")}
-                            autoComplete="address-level2"
+                            autoComplete="off"
                             value={values.city}
                             onChange={handleChange}
                             onBlur={handleBlur}
@@ -146,7 +159,7 @@ const Delivery = ({ onBack, onContinue, initialData }: Props) => {
                                 name="zipCode"
                                 mask="99999-999"
                                 placeholder="00000-000"
-                                autoComplete="postal-code"
+                                autoComplete="off"
                                 value={values.zipCode}
                                 onChange={handleChange}
                                 onBlur={handleBlur}
@@ -187,7 +200,7 @@ const Delivery = ({ onBack, onContinue, initialData }: Props) => {
                             id="complement"
                             name="complement"
                             placeholder={t("Apartamento, bloco, referência... (opcional)")}
-                            autoComplete="address-line2"
+                            autoComplete="off"
                             value={values.complement}
                             onChange={handleChange}
                             onBlur={handleBlur}
