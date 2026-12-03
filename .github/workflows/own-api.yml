@@ -2,7 +2,7 @@ name: Efood integration
 on:
   pull_request:
   push:
-    branches: [feat/own-api-integration]
+    branches: [main, feat/own-api-integration]
 permissions:
   contents: read
 jobs:
