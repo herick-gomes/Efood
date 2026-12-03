@@ -459,6 +459,10 @@ const messages: Record<string, [string, string]> = {
     "Middle Eastern",
     "Árabe"
   ],
+  "Preencher com dados fictícios": [
+    "Fill with sample data",
+    "Rellenar con datos ficticios"
+  ],
   "Delivery de demonstração": [
     "Delivery demo",
     "Delivery de demostración"
